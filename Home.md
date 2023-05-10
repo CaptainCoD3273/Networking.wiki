@@ -110,4 +110,81 @@ Below are a series of useful commands installed on this Internet_Host to use whi
             nc 10.10.0.40 1234 < file
             nc -lvp 1234 > file
 
+
+10.50.37.151
+
+ssh netX_studentX@10.50.33.33 -L NssXX:10.3.0.27:80 -NT
+
+Task 3 - Donovian Tunnels Training: dig_dug_dig_dug
+
+    Your Network Number is N (Given by Instructor)
+
+    Credentials: net3_student13:password13
+
+    X is your student number
+
+    T3 (Atropia) Float IP address is - 10.50.33.33
+
+    T4 (Pineland) Float IP address is - 10.50.22.92 (Note - You can only telnet here to act as an insider, this will not be a routed path)
+
+31300 - 31399
+
+1. ssh net3_student13@10.50.33.33 -L 31300:10.3.0.27:80 -NT
+   wget localhost:31300
+   cat index.html
+
+2. ssh net3_student13@10.50.33.33 -D 9050 -NT
+   proxychains wget -r ftp://10.3.0.1
+   cat 10.3.0.1
+
+3. telnet 10.50.22.92
+   find / -name hint* 2> /dev/null
+   find / -name flag* 2> /dev/null
+
+4. telnet 10.50.22.92
+   ssh net3_student13@10.3.0.10 -R 31300:localhost:22 -NT
+   ssh net3_student13@10.50.33.33 -L 31301:localhost:31302 -NT
+   ssh net3_student13@localhost -p 31301 -L 31303:10.2.0.2:80 -NT
+   curl http://localhost:NssXX
+   wget -r http://localhost:NssXX
+
+5. ssh net3_student13@localhost -p 31303 -D 9050 -NT
+   proxychains ./scan.sh
+   wget -r ftp://10.2.0.2
+
+6. ssh net3_student13@10.50.33.33 -D 9050 -NT
+   proxychains ./scan.sh
+   proxychains wget -r http://10.3.0.1
+
+7. proxychains wget -r ftp://10.3.0.27
+
+8. ssh net3_student13@10.50.33.33 -L 31310:10.4.0.1:22 -NT
+   ssh net3_student13@localhost -p 31310 -D 9050 -NT
+   
+9.
+
+10.
+
+11.
+
+Task 4
+10.50.31.103
+
+1. ssh student@10.50.37.151 -R 31310:localhost:22 -NT
+   ssh -p 31310 net3_student@localhost -L 31321:localhost:80 -NT
+
+
+
+ssh student@10.50.37.151 -R 31310:localhost:22 -NT
+ssh net3_student13@localhost -p 31310 -L 31311:192.168.0.40:5555 -NT
+ssh -p 5555 net3_student13@192.168.0.40 -R 31313:localhost:22 -NT
+ssh -p 31311 net3_student13@localhost -L 31314:localhost:31313 -NT
+ssh -p 31311 net3_student13@localhost -L 31312:172.16.0.60:23 -NT
+ssh -p 31314 net3_student13@localhost -L 31315:172.16.0.90:2222 -NT
+ssh -p 31315 net3_student13@localhost -D 9050 -NT
+proxychains telnet 172.16.0.100
+
+
+
 ```
+
