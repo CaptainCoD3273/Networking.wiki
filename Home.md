@@ -186,5 +186,142 @@ proxychains telnet 172.16.0.100
 
 
 
+RIPv2 seems to be running on the 10.1.1.0/25 network.
+Try to sniff out the traffic to find out what networks its advertising in its updates
+What you find will be the IP address of the next environment pivot to access from your INTERNET_HOST.
+
+
+
+To answer these 4 questions, you will need to use tcpdump and BPF's against the capstone-bpf.pcap file.
+-------------------------------------------------------------------------------
+Question 1:
+Using BPF’s, determine how many packets with a DSCP of 26 being sent to the host 10.0.0.103.
+Provide the number of packets converted to BASE64.
+-------------------------------------------------------------------------------
+Question 2:
+What is the total number of fragmented packets?
+Provide the number of packets converted to BASE64.
+-------------------------------------------------------------------------------
+Question 3:
+How many packets have the DF flag set and has ONLY the RST and FIN TCP Flags set?
+Provide the number of packets converted to BASE64.
+-------------------------------------------------------------------------------
+Question 4:
+An attacker is targeting the host 10.0.0.104 with either a TCP full or half open scan. Based off the pcap, how many ports are open?
+Provide the number of ports converted to BASE64.
+
+
+capstone-04 hint:
+There is another box (Capstone-05) on a different network (that only this system can see) trying to attack this box, on one of the port(s) associated with the W32/Blaster Worm. Use a sniffing tool to try to find the message it is trying to send.
+
+
+for i in {1..254} ;do (ping -c 1 192.168.10.$i 2>/dev/null | grep "bytes from" &) ;done
+
+
+proxychains scp tgt@192.168.1.10:secret.txt .
+
+
+
+Question 1:
+
+Which ip address initiated the attack against the FTP server?
+
+Provide the ip address in the x.x.x.x format and converted to Base64.
+
+-------------------------------------------------------------------------------
+
+Question 2:
+
+How many failed attempts to guess the FTP password?
+
+Provide number and converted to Base64.
+
+-------------------------------------------------------------------------------
+
+Question 3:
+
+What is the correct FTP password?
+
+Provide the exact password and converted to Base64.
+-------------------------------------------------------------------------------
+
+Question 4:
+
+What is the system IP that was compromised?
+
+Provide the ip address in the x.x.x.x format and converted to Base64.
+
+-------------------------------------------------------------------------------
+
+Question 5:
+
+What is the FTP version?
+
+Provide the version number only and converted to Base64.
+
+-------------------------------------------------------------------------------
+
+Question 6:
+
+What is the name of the file taken by the attacker?
+
+Provide the filename exactly as shown and converted to Base64.
+
+-------------------------------------------------------------------------------
+
+Question 7:
+
+What was the message contained within the extracted file?
+
+Provide the message exactly as shown and converted to Base64.
+
+-------------------------------------------------------------------------------
+
+Question 8:
+
+What is the name of the file uploaded by the attacker?
+
+Provide the filename exactly as shown and converted to Base64.
+
+
+
+
+Question 1:
+
+How many rule files are on the system?
+
+Provide the number converted to Base64 as your answer.
+
+-------------------------------------------------------------------------------
+
+Question 2:
+
+How many of the rules are currently in use to match on traffic?
+
+Provide the number converted to Base64 as your answer.
+
+-------------------------------------------------------------------------------
+
+Question 3:
+
+Which rule will look for someone doing a null scan ?
+
+Provide only the filename as your answer (i.e. ‘file.rules’) and converted to Base64.
+
+-------------------------------------------------------------------------------
+
+Question 4:
+
+What is the exact Alert Message that is being triggered on the system?
+
+Convert the exact message as you see it and convert it to Base64 for your answer.
+
+---------------------------------------------------------------
+
+Question 5:
+
+From what IP is the attack coming from?
+
+Provide your answer in the x.x.x.x format and converted to Base64.
 ```
 
